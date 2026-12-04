@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arora Sweets | Premium Indian Mithai</title>
+<meta name="description" content="Discover traditional Indian sweets, premium mithai and gift hampers at Arora Sweets, Nabha.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#601b28;--gold:#d8ad61;--cream:#fffaf1;--dark:#281a18;--muted:#806e64}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--dark);font-family:Poppins,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.topbar{background:var(--red);color:#fff;text-align:center;padding:9px;font-size:11px;letter-spacing:1px}
+header{position:sticky;top:0;z-index:10;background:#fffaf1ed;backdrop-filter:blur(15px);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eadcc5}
+.logo{font:700 27px 'Playfair Display',serif;color:var(--red)}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:24px;font-size:12px;font-weight:500}
+nav a:hover{color:var(--gold)}
+.actions{display:flex;gap:10px;align-items:center}
+.cart-btn,.menu-btn{border:1px solid #d8c5a4;background:transparent;padding:10px 14px;border-radius:30px;font-size:12px}
+.hero{min-height:580px;display:flex;align-items:center;padding:70px 9%;background:linear-gradient(90deg,#2b1010ed,#421b18a0,#421b1805),url('https://images.unsplash.com/photo-1605197161470-5d3b1b2d4a5a?auto=format&fit=crop&w=1800&q=90') center/cover;color:white}
+.hero-content{max-width:650px}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--gold);font-weight:600}
+h1{font:700 clamp(45px,7vw,79px)/1.1 'Playfair Display',serif;margin:22px 0}
+.hero p{line-height:2;color:#f4e4d3;max-width:490px;font-size:14px}
+.btn{display:inline-block;padding:14px 24px;background:var(--gold);color:#2c1711;border:0;border-radius:3px;font-size:12px;font-weight:700;margin:22px 8px 0 0}
+.btn:hover{background:#f1d18b}
+.btn-light{background:transparent;border:1px solid white;color:white}
+section{padding:80px 7%}
+.heading{text-align:center;margin-bottom:40px}
+.heading small{color:#aa792e;letter-spacing:4px;font-size:11px;font-weight:600}
+h2{font:700 clamp(30px,4vw,45px) 'Playfair Display',serif;margin:12px 0}
+.heading p{font-size:13px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:-1px;background:#f2e8d8;padding:30px 7%}
+.feature{text-align:center}
+.feature b{display:block;font:600 19px 'Playfair Display',serif;color:var(--red)}
+.feature span{font-size:11px;color:var(--muted)}
+.category-list{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.cat{border:1px solid #dfcba9;padding:10px 18px;border-radius:30px;background:transparent;font-size:12px}
+.cat.active,.cat:hover{background:var(--red);color:white;border-color:var(--red)}
+.toolbar{display:flex;justify-content:center;margin-bottom:25px}
+.toolbar input{width:min(400px,100%);padding:13px 17px;border:1px solid #e0d2bd;border-radius:30px;background:white;outline:none}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:white;border:1px solid #eee3d1;overflow:hidden;border-radius:7px;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px #391c1715}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-info{padding:16px}
+.card-info small{color:#b48742;font-size:10px;letter-spacing:1px}
+.card-info h3{font:600 20px 'Playfair Display',serif;margin:7px 0}
+.card-info p{font-size:11px;color:var(--muted);min-height:34px}
+.price{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.price b{color:var(--red);font-size:15px}
+.add{border:0;background:var(--red);color:white;padding:10px 13px;border-radius:3px;font-size:11px}
+.add:hover{background:var(--gold);color:#281a18}
+.gift{background:linear-gradient(90deg,#351316e8,#35131699),url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1500&q=85') center/cover;text-align:center;color:white}
+.gift p{max-width:550px;margin:auto;color:#ead9c7;line-height:2;font-size:13px}
+.gift h2{color:white}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about img{width:100%;height:390px;object-fit:cover;border-radius:5px}
+.about p{color:var(--muted);line-height:2;margin-top:15px;font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:5px}
+.review{background:#f3eadb;text-align:center}
+.review blockquote{font:italic 24px 'Playfair Display',serif;max-width:650px;margin:25px auto;color:#68452f}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact-box{background:white;padding:30px;border:1px solid #eadcc5;border-radius:6px}
+.contact-box p{font-size:13px;color:var(--muted);line-height:2;margin:13px 0}
+iframe{width:100%;height:310px;border:0;border-radius:6px}
+footer{background:#261514;color:#f7e7d1;text-align:center;padding:45px 15px}
+footer p{font-size:11px;color:#c8ad91;margin-top:12px}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:30}
+.overlay.show{display:block}
+.drawer{position:fixed;z-index:31;right:-420px;top:0;width:min(390px,100%);height:100%;background:white;padding:25px;transition:.3s;overflow:auto}
+.drawer.show{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:15px}
+.drawer-head h3{font:25px 'Playfair Display',serif}
+.close{border:0;background:transparent;font-size:25px}
+.cart-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:15px 0;font-size:12px}
+.cart-item button{border:0;background:#f3e8dc;padding:4px 9px}
+.total{display:flex;justify-content:space-between;font-weight:700;padding:20px 0}
+#checkoutForm input,#checkoutForm textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #e3d5c1;border-radius:4px;font:12px Poppins}
+#checkoutForm button{width:100%}
+.float{position:fixed;bottom:18px;left:18px;background:#20ae59;color:white;padding:13px 18px;border-radius:30px;font-size:12px;z-index:9}
+@media(max-width:850px){nav{gap:10px}.products{grid-template-columns:repeat(2,1fr)}.about,.contact{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){header{flex-wrap:wrap;padding:12px 5%;gap:12px}nav{order:3;width:100%;justify-content:space-between}nav a{font-size:10px}.logo{font-size:22px}.hero{min-height:500px;padding:50px 7%}section{padding:60px 5%}.products{gap:10px}.card img{height:145px}.card-info{padding:11px}.card-info h3{font-size:16px}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:140px}.features{padding:25px 5%}}
+</style>
+</head>
+<body>
+
+<div class="topbar">A LITTLE SWEETNESS MAKES EVERY MOMENT SPECIAL ✦</div>
+
+<header>
+<a href="#" class="logo">ARORA <span>SWEETS.</span></a>
+<nav>
+<a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+</nav>
+<div class="actions">
+<button class="cart-btn" onclick="openCart()">Cart (<span id="count">0</span>)</button>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="eyebrow">THE ART OF INDIAN SWEETS</div>
+<h1>Tradition in<br>Every Bite.</h1>
+<p>Experience the joy of authentic Indian mithai. Beautiful flavours, timeless traditions and sweetness made for sharing.</p>
+<a class="btn" href="#shop">EXPLORE COLLECTION</a>
+<a class="btn btn-light" href="tel:9815648106">CALL OUR SHOP</a>
+</div>
+</section>
+
+<div class="features">
+<div class="feature"><b>Authentic</b><span>Indian Sweet Traditions</span></div>
+<div class="feature"><b>Delicious</b><span>Flavours for Everyone</span></div>
+<div class="feature"><b>Celebrations</b><span>Made Extra Special</span></div>
+<div class="feature"><b>Local Love</b><span>Visit Us in Nabha</span></div>
+</div>
+
+<section id="shop">
+<div class="heading">
+<small>THE SWEET COLLECTION</small>
+<h2>Discover Our Delights</h2>
+<p>Explore our selection of sweet treats and favourites.</p>
+</div>
+<div class="category-list" id="categories">
+<button class="cat active" onclick="filterCat('All',this)">All</button>
+<button class="cat" onclick="filterCat('Mithai',this)">Mithai</button>
+<button class="cat" onclick="filterCat('Dry Fruits',this)">Dry Fruits</button>
+<button class="cat" onclick="filterCat('Snacks',this)">Snacks</button>
+<button class="cat" onclick="filterCat('Desserts',this)">Desserts</button>
+<button class="cat" onclick="filterCat('Gifts',this)">Gift Hampers</button>
+</div>
+<div class="toolbar"><input id="search" placeholder="Search your favourite sweet..." oninput="renderProducts()"></div>
+<div class="products" id="products"></div>
+</section>
+
+<section class="gift">
+<div class="eyebrow">A GIFT FULL OF HAPPINESS</div>
+<h2>Share the Sweetness</h2>
+<p>Make celebrations memorable with thoughtful sweet gifts. Ask us about our gift collections and special occasion orders.</p>
+<a class="btn" href="https://wa.me/919815648106?text=Hello%20Arora%20Sweets%2C%20I%20want%20to%20enquire%20about%20gift%20hampers.">ENQUIRE ABOUT GIFTS</a>
+</section>
+
+<section id="story">
+<div class="about">
+<img src="https://images.unsplash.com/photo-1605197161470-5d3b1b2d4a5a?auto=format&fit=crop&w=900&q=85" alt="Indian sweets">
+<div><div class="eyebrow">OUR STORY</div><h2>Sweetness That Brings Us Together</h2>
+<p>Welcome to Arora Sweets, located at Patiala Gate Road, Nabha. We are a destination for those who love the joy of Indian sweets and traditional flavours.</p>
+<p>From everyday cravings to special celebrations, discover the sweetness of sharing memorable moments.</p>
+<a class="btn" href="#contact">VISIT OUR SHOP</a>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="heading"><small>VISUAL DELIGHTS</small><h2>A Taste of Happiness</h2><p>Explore our sweet world.</p></div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1605197161470-5d3b1b2d4a5a?auto=format&fit=crop&w=500&q=80" alt="Indian sweets">
+<img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=500&q=80" alt="Dessert">
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" alt="Snacks">
+<img src="https://images.unsplash.com/photo-1601303516534-9b9b6e9b1b95?auto=format&fit=crop&w=500&q=80" alt="Mithai">
+<img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80" alt="Ice cream">
+<img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80" alt="Sweet treat">
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=500&q=80" alt="Dessert">
+<img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=500&q=80" alt="Food">
+</div>
+</section>
+
+<section class="review">
+<div class="eyebrow">YOUR LOVE MATTERS</div>
+<h2>Thank You for Choosing Us</h2>
+<blockquote>“Every sweet moment becomes a beautiful memory when shared.”</blockquote>
+<p>Visit us and discover your favourite treats.</p>
+</section>
+
+<section id="contact">
+<div class="heading"><small>COME SAY HELLO</small><h2>Visit Arora Sweets</h2></div>
+<div class="contact">
+<div class="contact-box">
+<h3>Arora Sweets Shop</h3>
+<p>📍 Bhikhi Morre, Patiala Gate Road, Nabha, Punjab</p>
+<p>☎ +91 98156 48106</p>
+<p>🕒 Open Daily · Closes at 10 PM</p>
+<a class="btn" href="tel:9815648106">CALL NOW</a>
+<a class="btn" href="https://wa.me/919815648106">WHATSAPP</a>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=Arora+Sweets+Patiala+Gate+Road+Nabha">DIRECTIONS</a>
+</div>
+<iframe loading="lazy" src="https://maps.google.com/maps?q=Arora%20Sweets%20Patiala%20Gate%20Road%20Nabha&t=&z=14&output=embed" title="Shop location"></iframe>
+</div>
+</section>
+
+<footer>
+<div class="logo" style="color:white">ARORA <span>SWEETS.</span></div>
+<p>TRADITION IN EVERY BITE.</p>
+<p>© 2026 Arora Sweets. All rights reserved.</p>
+<p>Website concept. Product details and photos need shop approval.</p>
+</footer>
+
+<a class="float" href="https://wa.me/919815648106">✆ WhatsApp</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head"><h3>Your Cart</h3><button class="close" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div>
+<div class="total"><span>Total</span><span id="total">₹0</span></div>
+<form id="checkoutForm">
+<input id="customer" placeholder="Your Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<textarea id="address" placeholder="Delivery address / Pickup details" rows="3" required></textarea>
+<button class="btn" type="submit">SEND ORDER ON WHATSAPP</button>
+</form>
+</aside>
+
+<script>
+const photo1="https://images.unsplash.com/photo-1605197161470-5d3b1b2d4a5a?auto=format&fit=crop&w=600&q=80";
+const photo2="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=600&q=80";
+const photo3="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80";
+const photo4="https://images.unsplash.com/photo-1601303516534-9b9b6e9b1b95?auto=format&fit=crop&w=600&q=80";
+const photo5="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80";
+const photo6="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80";
+
+const products=[
+["Gulab Jamun","Mithai",250,photo1],
+["Traditional Mithai","Mithai",300,photo2],
+["Sweet Treats","Desserts",220,photo5],
+["Namkeen Mix","Snacks",180,photo3],
+["Kaju Katli","Dry Fruits",500,photo4],
+["Special Dessert","Desserts",280,photo6],
+["Classic Sweets","Mithai",260,photo1],
+["Celebration Box","Gifts",450,photo2],
+["Indian Snacks","Snacks",160,photo3],
+["Premium Mithai","Mithai",400,photo4],
+["Sweet Collection","Desserts",320,photo5],
+["Gift Hamper","Gifts",650,photo6],
+["Dry Fruit Treat","Dry Fruits",550,photo4],
+["Festival Special","Gifts",750,photo2],
+["Traditional Treat","Mithai",350,photo1],
+["Special Namkeen","Snacks",190,photo3]
+];
+
+let cart=[];
+let category="All";
+
+function renderProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.map((p,i)=>({...{p,i}})).filter(x=>
+ (category==="All"||x.p[1]===category)&&x.p[0].toLowerCase().includes(q)
+ );
+ document.getElementById("products").innerHTML=list.length?list.map(x=>`
+ <article class="card">
+ <img src="${x.p[3]}" alt="${x.p[0]}" loading="lazy">
+ <div class="card-info">
+ <small>${x.p[1].toUpperCase()}</small>
+ <h3>${x.p[0]}</h3>
+ <p>Ask our shop for product availability and details.</p>
+ <div class="price"><b>₹${x.p[2]}</b><button class="add" onclick="addCart(${x.i})">ADD +</button></div>
+ </div></article>`).join(""):"<p>No products found.</p>";
+}
+function filterCat(c,btn){
+ category=c;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ renderProducts();
+}
+function addCart(i){
+ let item=cart.find(x=>x.i===i);
+ if(item)item.qty++;
+ else cart.push({i,qty:1});
+ updateCart();
+}
+function updateCart(){
+ document.getElementById("count").textContent=cart.reduce((a,b)=>a+b.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`
+ <div class="cart-item">
+ <span>${products[x.i][0]}<br>₹${products[x.i][2]} × ${x.qty}</span>
+ <span><button onclick="changeQty(${x.i},-1)">−</button> ${x.qty} <button onclick="changeQty(${x.i},1)">+</button></span>
+ </div>`).join(""):"<p style='padding:25px 0'>Your cart is empty.</p>";
+ let total=cart.reduce((a,x)=>a+products[x.i][2]*x.qty,0);
+ document.getElementById("total").textContent="₹"+total;
+}
+function changeQty(i,n){
+ let item=cart.find(x=>x.i===i);
+ if(item){item.qty+=n;if(item.qty<=0)cart=cart.filter(x=>x.i!==i);}
+ updateCart();
+}
+function openCart(){
+ document.getElementById("drawer").classList.add("show");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeCart(){
+ document.getElementById("drawer").classList.remove("show");
+ document.getElementById("overlay").classList.remove("show");
+}
+document.getElementById("checkoutForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!cart.length){alert("Please add products to your cart.");return;}
+ let name=document.getElementById("customer").value;
+ let phone=document.getElementById("phone").value;
+ let address=document.getElementById("address").value;
+ let lines=cart.map(x=>`${products[x.i][0]} x ${x.qty} = ₹${products[x.i][2]*x.qty}`).join("\n");
+ let total=cart.reduce((a,x)=>a+products[x.i][2]*x.qty,0);
+ let msg=`Hello Arora Sweets!\nNew Order\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\n${lines}\nTotal: ₹${total}\n\nPlease confirm availability and final price.`;
+ window.open("https://wa.me/919815648106?text="+encodeURIComponent(msg),"_blank");
+});
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
